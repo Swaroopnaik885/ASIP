@@ -1,0 +1,676 @@
+APPLIED SIGNAL AND IMAGE PROCESSING (ASIP)
+VIVA QUESTION BANK WITH SHORT ANSWERS
+M.Sc. Computer Science – Semester I
+
+Prepared as a basic-to-intermediate revision guide for the 10 practicals in the ASIP journal.
+Each answer is intentionally short (approximately 2–3 lines) for viva preparation.
+
+============================================================
+PRACTICAL 1 – UPSAMPLING, DOWNSAMPLING AND FFT
+============================================================
+
+BASIC QUESTIONS
+
+1. What is a signal?
+A signal is a quantity that changes with time or another independent variable. It carries information, such as audio, image intensity or temperature.
+
+2. What is a digital signal?
+A digital signal represents information using discrete values at discrete time intervals. A computer can store and process it as numerical data.
+
+3. What is sampling?
+Sampling is the process of measuring a continuous-time signal at regular time intervals. It converts a continuous-time signal into a discrete-time sequence.
+
+4. What is sampling frequency?
+Sampling frequency is the number of samples taken per second. It is measured in Hertz (Hz).
+
+5. What is upsampling?
+Upsampling increases the sampling rate by inserting additional samples between existing samples. Interpolation is commonly used to estimate the inserted values.
+
+6. What is downsampling?
+Downsampling reduces the sampling rate by keeping selected samples and discarding others. Filtering may be required before downsampling to reduce aliasing.
+
+7. What is FFT?
+FFT stands for Fast Fourier Transform. It is an efficient algorithm used to calculate the Discrete Fourier Transform of a signal.
+
+8. What is the difference between time and frequency domains?
+The time domain shows how a signal changes over time. The frequency domain shows the frequency components present in the signal.
+
+INTERMEDIATE QUESTIONS
+
+9. Why do we perform upsampling?
+Upsampling is used when a signal must be converted to a higher sampling rate. It is useful in digital audio processing and sample-rate conversion.
+
+10. Why do we perform downsampling?
+Downsampling reduces the number of samples and the data-processing requirement. It is used when a lower sampling rate is sufficient.
+
+11. What happens if the sampling rate is too low?
+A low sampling rate may fail to represent the original signal accurately. It can cause aliasing, where different frequencies appear as incorrect frequencies.
+
+12. What is aliasing?
+Aliasing is distortion caused when a signal is sampled below the required rate. High-frequency components may appear as lower-frequency components.
+
+13. What is the Nyquist sampling theorem?
+The sampling frequency must be at least twice the highest frequency present in a band-limited signal. This minimum is called the Nyquist rate.
+
+14. What is the difference between DFT and FFT?
+DFT is the mathematical transform that converts a discrete signal into frequency components. FFT is a faster computational method for calculating the DFT.
+
+15. What does np.fft.fft() do?
+It computes the Fast Fourier Transform of an input sequence. The output contains complex values representing the signal's frequency components.
+
+16. What does np.fft.fftfreq() do?
+It returns the frequency-bin centres corresponding to the FFT output. It helps identify the frequencies represented by the transform.
+
+17. What is a magnitude spectrum?
+A magnitude spectrum displays the strength of each frequency component. It is commonly calculated using the absolute value of the FFT output.
+
+============================================================
+PRACTICAL 2 – TRIANGLE WAVE AND AUTOCORRELATION
+============================================================
+
+BASIC QUESTIONS
+
+1. What is a triangle wave?
+A triangle wave is a periodic waveform that rises and falls linearly. Its shape consists of repeated triangular cycles.
+
+2. What is a periodic signal?
+A periodic signal repeats its pattern after a fixed time interval. This interval is called its time period.
+
+3. What is amplitude?
+Amplitude is the maximum magnitude or displacement of a signal from its reference level. It indicates the signal's strength.
+
+4. What is frequency?
+Frequency is the number of complete cycles occurring in one second. It is measured in Hertz (Hz).
+
+5. What is time period?
+The time period is the time required to complete one full cycle. It is the reciprocal of frequency: T = 1/f.
+
+6. What is correlation?
+Correlation measures the similarity between two signals as one signal is shifted relative to the other. It can help identify patterns or delays.
+
+7. What is autocorrelation?
+Autocorrelation measures the similarity of a signal with a shifted version of itself. It is useful for finding repeating patterns and periodicity.
+
+8. What is cross-correlation?
+Cross-correlation measures the similarity between two different signals at different relative shifts. Autocorrelation uses the same signal twice.
+
+INTERMEDIATE QUESTIONS
+
+9. What is the relationship between frequency and time period?
+Frequency and time period are reciprocals. If frequency increases, the time period decreases.
+
+10. Why is autocorrelation used?
+Autocorrelation helps detect repeating patterns and estimate the periodicity of a signal. It is also used in signal analysis and noise detection.
+
+11. What is lag in autocorrelation?
+Lag is the number of sample positions by which a signal is shifted before comparison. Autocorrelation is calculated for different lag values.
+
+12. Why is autocorrelation generally maximum at zero lag?
+At zero lag, the signal is compared with itself without shifting. Therefore, the overlap and similarity are normally greatest.
+
+13. How can autocorrelation help detect periodicity?
+A periodic signal produces repeating peaks in its autocorrelation output. The distance between successive peaks can indicate its period.
+
+14. What does np.correlate() do?
+It computes the cross-correlation of two one-dimensional sequences. If the same sequence is supplied twice, it calculates autocorrelation.
+
+15. What does mode="full" mean in np.correlate()?
+The full mode returns correlation values for every possible overlap between the two sequences. The output is therefore longer than the input sequence.
+
+16. What happens to a triangle wave when its frequency increases?
+The cycles occur more frequently, so the time period becomes shorter. If amplitude remains unchanged, the signal's peak height stays the same.
+
+============================================================
+PRACTICAL 3 – CONVOLUTION AND TEMPLATE MATCHING
+============================================================
+
+BASIC QUESTIONS
+
+1. What is convolution?
+Convolution is a mathematical operation that combines an input signal or image with a kernel. In image processing, it is used for smoothing, sharpening and edge detection.
+
+2. What is a kernel?
+A kernel is a small matrix of numerical values applied to an image. Its values determine the effect of the filter.
+
+3. What is image filtering?
+Image filtering modifies an image by applying a mathematical operation to pixel neighbourhoods. It can reduce noise or highlight details and edges.
+
+4. What is edge detection?
+Edge detection identifies locations where image intensity changes significantly. These locations often represent object boundaries.
+
+5. What is template matching?
+Template matching searches for a small image region inside a larger image. It compares the template with different locations in the larger image.
+
+6. What is a grayscale image?
+A grayscale image contains intensity values representing shades from black to white. It has one intensity channel rather than separate colour channels.
+
+7. What is OpenCV?
+OpenCV is an open-source computer vision library. It provides functions for image processing, object detection and video analysis.
+
+8. What is a 3×3 kernel?
+A 3×3 kernel is a matrix containing nine values arranged in three rows and three columns. It is moved across an image during filtering.
+
+INTERMEDIATE QUESTIONS
+
+9. How does convolution work on an image?
+The kernel is moved across the image, and each kernel value is multiplied by the corresponding pixel value. The products are added to calculate the output pixel.
+
+10. What is the purpose of the Sobel kernel in this practical?
+The Sobel kernel calculates intensity changes in a selected direction. The vertical Sobel kernel used in the practical highlights vertical edge boundaries.
+
+11. What is the difference between convolution and correlation?
+Both operations slide a kernel over an image and calculate weighted sums. In mathematical convolution, the kernel is flipped; correlation does not flip it.
+
+12. What is the purpose of template matching?
+It locates a known pattern or object in a larger image. It is useful when the target's appearance is already known.
+
+13. What is normalized cross-correlation?
+It is a similarity measure that compares a template with image regions while normalizing the correlation score. This makes matching scores easier to compare.
+
+14. What does cv2.matchTemplate() do?
+It compares a template image against overlapping regions of a larger image. It returns a result map containing a matching score at each location.
+
+15. What does cv2.minMaxLoc() do?
+It finds the minimum and maximum values in an array and returns their locations. In template matching, the appropriate minimum or maximum location identifies the best match.
+
+16. What is cv2.TM_CCOEFF_NORMED?
+It is a normalized correlation-based template-matching method in OpenCV. A higher score indicates a stronger match.
+
+============================================================
+PRACTICAL 4 – PIXEL INTENSITY TRANSFORMATIONS
+============================================================
+
+BASIC QUESTIONS
+
+1. What is a pixel?
+A pixel is the smallest addressable element of a digital image. Each pixel stores an intensity value or colour information.
+
+2. What is pixel intensity?
+Pixel intensity represents the brightness value of a pixel. In an 8-bit grayscale image, it usually ranges from 0 (black) to 255 (white).
+
+3. What is image enhancement?
+Image enhancement improves the visual appearance of an image or makes important details easier to analyse. It may involve changing brightness, contrast or sharpness.
+
+4. What is a grayscale image?
+A grayscale image represents each pixel using a single brightness value. It contains different shades between black and white.
+
+5. What is logarithmic transformation?
+Log transformation maps pixel intensities using a logarithmic function. It expands darker intensity values and can make details in dark regions more visible.
+
+6. What is power-law transformation?
+Power-law transformation changes image intensity using a power function. It is commonly used for gamma correction.
+
+7. What is an image histogram?
+An image histogram shows how frequently each intensity value occurs in an image. It helps analyse image brightness and contrast.
+
+8. What is thresholding?
+Thresholding converts an image into regions based on an intensity threshold. For example, pixels above a selected threshold can be set to white and the rest to black.
+
+INTERMEDIATE QUESTIONS
+
+9. What is gamma correction?
+Gamma correction is a nonlinear power-law transformation used to adjust image brightness. It changes the relationship between input and output intensity values.
+
+10. What happens when gamma is less than 1?
+For normalized image intensities, gamma less than 1 generally brightens the image. Darker details become more visible.
+
+11. What happens when gamma is greater than 1?
+For normalized image intensities, gamma greater than 1 generally darkens the image. Higher input intensities are affected less strongly than lower ones.
+
+12. What is contrast stretching?
+Contrast stretching expands a limited range of image intensities across a wider range. It improves the difference between dark and bright regions.
+
+13. What is histogram equalization?
+Histogram equalization redistributes intensity values to improve overall contrast. It is particularly useful when an image uses only a narrow intensity range.
+
+14. What is the difference between contrast stretching and histogram equalization?
+Contrast stretching usually applies a linear range expansion. Histogram equalization uses the image's intensity distribution to remap pixel values.
+
+15. What is halftoning?
+Halftoning represents continuous shades using patterns of dots or binary pixels. It creates the visual impression of different grey levels using limited tones.
+
+16. What does exposure.equalize_hist() do?
+It performs histogram equalization on an image. The function redistributes intensity values to improve contrast.
+
+============================================================
+PRACTICAL 5 – GRADIENT AND LAPLACIAN
+============================================================
+
+BASIC QUESTIONS
+
+1. What is an image gradient?
+An image gradient measures how quickly pixel intensity changes across an image. Large gradient values often indicate edges.
+
+2. What is a derivative?
+A derivative measures the rate of change of a function. In image processing, derivatives measure changes in intensity across pixel positions.
+
+3. What is edge detection?
+Edge detection identifies sharp changes in image intensity. It helps locate boundaries between objects and regions.
+
+4. What is Gradient X?
+Gradient X measures intensity changes in the horizontal direction. It highlights edges where intensity changes across columns.
+
+5. What is Gradient Y?
+Gradient Y measures intensity changes in the vertical direction. It highlights edges where intensity changes across rows.
+
+6. What is the Laplacian?
+The Laplacian is a second-order derivative operator. It measures intensity changes in multiple directions and can highlight fine image details.
+
+7. What is a kernel in gradient calculation?
+A kernel is a small matrix used to calculate local intensity changes. Different kernel values detect changes in different directions.
+
+8. What is gradient magnitude?
+Gradient magnitude represents the combined strength of horizontal and vertical gradients. It is commonly calculated as the square root of Gx² + Gy².
+
+INTERMEDIATE QUESTIONS
+
+9. What is the difference between first and second derivatives?
+A first derivative measures the rate of intensity change. A second derivative measures how that rate of change itself varies.
+
+10. What is the difference between gradient and Laplacian?
+The gradient is a first-order derivative and has directional components. The Laplacian is a second-order derivative and combines changes across directions.
+
+11. How is gradient magnitude calculated?
+It is calculated by combining horizontal and vertical gradient components: magnitude = sqrt(Gx² + Gy²). It indicates the overall strength of an edge.
+
+12. Why is the Laplacian used for edge detection?
+The Laplacian responds to rapid intensity changes and fine details. Its output can highlight boundaries, although it is also sensitive to noise.
+
+13. What does convolve2d() do?
+SciPy's convolve2d() performs two-dimensional convolution between arrays. It can apply a kernel to an image.
+
+14. What does mode="same" mean in convolve2d()?
+It returns an output with the same spatial dimensions as the first input array. Boundary handling is used to calculate values near the image edges.
+
+15. What does boundary="symm" mean?
+It uses symmetric boundary extension when calculating convolution near image borders. This mirrors image values at the boundary.
+
+16. Why are separate horizontal and vertical kernels used?
+They measure intensity changes in different directions. Combining their outputs provides information about overall edge strength and orientation.
+
+============================================================
+PRACTICAL 6 – LINEAR AND NONLINEAR NOISE SMOOTHING
+============================================================
+
+BASIC QUESTIONS
+
+1. What is image noise?
+Image noise is unwanted variation in pixel values. It can be introduced by sensors, transmission or image acquisition conditions.
+
+2. What are common types of image noise?
+Common types include Gaussian noise and salt-and-pepper noise. They affect pixel values in different ways.
+
+3. What is Gaussian noise?
+Gaussian noise is random variation whose values follow a Gaussian (normal) distribution. It can make an image appear grainy.
+
+4. What is salt-and-pepper noise?
+Salt-and-pepper noise appears as random white and black pixels. It is commonly caused by sudden disturbances during image acquisition or transmission.
+
+5. What is image smoothing?
+Image smoothing reduces unwanted variations and small details in an image. It is commonly used to reduce noise.
+
+6. What is Gaussian filtering?
+Gaussian filtering smooths an image using a Gaussian-weighted kernel. Nearby pixels receive weights based on their distance from the centre.
+
+7. What is median filtering?
+Median filtering replaces each pixel with the median value of its neighbourhood. It is effective for removing salt-and-pepper noise.
+
+8. What is a filter kernel?
+A filter kernel is a small matrix that defines how neighbouring pixels contribute to an output pixel. Its size and values affect the filtering result.
+
+INTERMEDIATE QUESTIONS
+
+9. What is the difference between linear and nonlinear filtering?
+Linear filtering calculates outputs using weighted sums of neighbouring pixels. Nonlinear filtering uses operations such as the median rather than a weighted sum.
+
+10. Why is median filtering effective for salt-and-pepper noise?
+The median is less affected by extreme black or white outlier values than the mean. It can remove isolated noisy pixels while retaining many edges.
+
+11. What is the difference between Gaussian and median filtering?
+Gaussian filtering calculates a weighted average and is a linear filter. Median filtering selects the middle neighbourhood value and is nonlinear.
+
+12. Which filter is generally better at preserving edges?
+Median filtering often preserves edges better than Gaussian smoothing, especially when removing impulse noise. The best choice depends on the noise type and image content.
+
+13. What does cv2.GaussianBlur() do?
+It applies Gaussian smoothing to an image. It reduces high-frequency details and can suppress noise.
+
+14. What does cv2.medianBlur() do?
+It applies a median filter to an image. It is commonly used to remove salt-and-pepper noise.
+
+15. What is the effect of increasing the kernel size?
+A larger kernel considers a wider neighbourhood and generally produces stronger smoothing. Excessive smoothing can remove important details and edges.
+
+16. Why is a 21×21 kernel used in Gaussian smoothing?
+It provides a relatively large neighbourhood for smoothing in the practical. The selected size controls the extent of smoothing and should suit the image.
+
+============================================================
+PRACTICAL 7 – SMOOTHING, SHARPENING AND UNSHARP MASKING
+============================================================
+
+BASIC QUESTIONS
+
+1. What is image smoothing?
+Image smoothing reduces noise and small intensity variations. It generally makes an image appear less detailed or less grainy.
+
+2. What is image sharpening?
+Image sharpening enhances edges and fine details. It makes transitions between neighbouring regions appear more distinct.
+
+3. What is Gaussian smoothing?
+Gaussian smoothing applies a Gaussian kernel to reduce high-frequency variations. It is commonly used before edge detection and other image operations.
+
+4. What is the Laplacian operator?
+The Laplacian is a second-order derivative operator. It responds to rapid intensity changes and can be used to enhance details.
+
+5. What is unsharp masking?
+Unsharp masking sharpens an image by subtracting a blurred version from the original to create a detail mask. The mask is then added back to the original image.
+
+6. What are low-frequency components?
+Low-frequency components represent slowly changing image information, such as broad regions and gradual intensity variations. They contribute to the overall structure of an image.
+
+7. What are high-frequency components?
+High-frequency components represent rapid intensity changes, such as edges and fine details. Noise can also contain high-frequency components.
+
+8. Why do we enhance images?
+Image enhancement makes important visual information easier to observe or analyse. It can improve contrast, reduce noise or highlight details.
+
+INTERMEDIATE QUESTIONS
+
+9. How does Gaussian smoothing work?
+It replaces each pixel with a weighted average of nearby pixels. Pixels closer to the centre generally receive higher weights.
+
+10. What is sigma in a Gaussian filter?
+Sigma controls the spread of the Gaussian distribution. A larger sigma generally produces stronger and broader smoothing.
+
+11. How does Laplacian sharpening work?
+The Laplacian extracts rapid intensity changes from an image. Combining this response with the original image can enhance edges and fine details.
+
+12. Explain unsharp masking.
+First, a blurred version of the image is created. The blurred image is subtracted from the original to obtain a detail mask, which is added back to sharpen the image.
+
+13. Why do we subtract the blurred image?
+The subtraction removes much of the slowly varying image content and retains details that differ from the blurred version. These details form the sharpening mask.
+
+14. What is a detail mask?
+A detail mask is the difference between the original image and its blurred version. It contains edge and fine-detail information used for sharpening.
+
+15. What happens when the sharpening amount is increased?
+More of the detail mask is added to the original image. This increases apparent sharpness but can also create halos or amplify noise.
+
+16. What does np.clip() do?
+It restricts array values to a specified minimum and maximum range. It prevents pixel intensities from going outside the valid range after image operations.
+
+============================================================
+PRACTICAL 8 – EDGE DETECTION OPERATORS
+============================================================
+
+BASIC QUESTIONS
+
+1. What is edge detection?
+Edge detection identifies significant changes in image intensity. It is used to locate object boundaries and structural details.
+
+2. Why is edge detection important?
+It reduces an image to important boundary information. This helps with segmentation, object recognition and shape analysis.
+
+3. What is the Sobel operator?
+Sobel is a gradient-based edge detector that uses kernels to estimate horizontal and vertical intensity changes. It also provides some smoothing.
+
+4. What is the Canny edge detector?
+Canny is a multi-stage edge detection algorithm. It uses smoothing, gradient calculation, non-maximum suppression and thresholding.
+
+5. What is the Prewitt operator?
+Prewitt is a gradient-based edge detector that uses simple kernels to estimate intensity changes in horizontal and vertical directions.
+
+6. What is the Roberts operator?
+Roberts is an edge detector that uses small 2×2 kernels to estimate diagonal intensity changes. It is simple but can be sensitive to noise.
+
+7. What is the Scharr operator?
+Scharr is a gradient operator designed to provide improved rotational symmetry and gradient accuracy compared with a basic Sobel operator for small kernels.
+
+8. What is an image edge?
+An image edge is a location where pixel intensity changes sharply. It often corresponds to a boundary between two regions.
+
+INTERMEDIATE QUESTIONS
+
+9. What is the difference between Sobel and Prewitt?
+Both estimate image gradients using directional kernels. Their kernel coefficients differ, which changes their response to local intensity variations.
+
+10. What is the difference between Sobel and Canny?
+Sobel estimates gradients directly using convolution kernels. Canny is a multi-stage algorithm designed to produce thin and well-connected edges.
+
+11. What is the effect of kernel size in gradient operators?
+Kernel size affects the neighbourhood used to estimate intensity changes. Larger kernels can smooth responses but may reduce localization of fine edges.
+
+12. How is gradient magnitude used in edge detection?
+Gradient magnitude measures the strength of intensity change. Pixels with sufficiently large magnitude are treated as possible edges.
+
+13. Why does Canny apply Gaussian smoothing?
+Gaussian smoothing reduces noise before gradient calculation. This helps prevent noise from being incorrectly detected as edges.
+
+14. What is non-maximum suppression?
+Non-maximum suppression keeps local maxima along the gradient direction and suppresses other responses. It helps make detected edges thinner.
+
+15. What is hysteresis thresholding?
+Hysteresis uses two thresholds to classify strong and weak edge pixels. Weak edges are retained when connected to strong edges.
+
+16. What does feature.canny(img, sigma=2) do?
+It applies the Canny edge detector to the input image. The sigma value controls the Gaussian smoothing scale used before edge detection.
+
+============================================================
+PRACTICAL 9 – MORPHOLOGICAL IMAGE PROCESSING
+============================================================
+
+BASIC QUESTIONS
+
+1. What is morphological image processing?
+Morphological processing analyses and modifies image shapes using a structuring element. It is commonly applied to binary and grayscale images.
+
+2. What is a binary image?
+A binary image contains two possible pixel values, usually 0 and 1. These represent background and foreground.
+
+3. What is a structuring element?
+A structuring element is a small shape or footprint used to probe an image. Its shape and size affect morphological operations.
+
+4. What is erosion?
+Erosion shrinks foreground objects in a binary image. It can remove small bright regions and thin connections.
+
+5. What is dilation?
+Dilation expands foreground objects. It can fill small gaps and connect nearby regions.
+
+6. What is opening?
+Opening is erosion followed by dilation using the same structuring element. It removes small foreground objects or protrusions.
+
+7. What is closing?
+Closing is dilation followed by erosion using the same structuring element. It can fill small holes and gaps in foreground objects.
+
+8. What is skeletonization?
+Skeletonization reduces a binary object to a thin representation of its shape. The result is generally approximately one pixel wide.
+
+INTERMEDIATE QUESTIONS
+
+9. What is the difference between erosion and dilation?
+Erosion shrinks foreground regions, while dilation expands them. Both operations depend on the structuring element.
+
+10. What is the difference between opening and closing?
+Opening removes small bright foreground details and protrusions. Closing fills small dark holes and gaps within foreground regions.
+
+11. What is a White Top-Hat transform?
+White Top-Hat is the difference between the original image and its opening. It extracts small bright features that are removed by opening.
+
+12. What is a Black Top-Hat transform?
+Black Top-Hat is the difference between the closing result and the original image. It highlights small dark features or cavities.
+
+13. What is a convex hull?
+A convex hull is the smallest convex shape that completely encloses a set of foreground points. It provides an outer convex boundary around an object.
+
+14. What is boundary extraction?
+Boundary extraction identifies the outline of a foreground object. One method subtracts the eroded image from the original binary image.
+
+15. What is the Beucher morphological gradient?
+It is calculated as dilation minus erosion. It highlights boundaries and local contrast in a grayscale image.
+
+16. What does morphology.disk(5) do?
+It creates a disk-shaped structuring element with radius 5. This footprint can be supplied to morphological operations.
+
+17. What does remove_small_objects() do?
+It removes connected components whose sizes are below a specified threshold. It is used to eliminate small unwanted foreground objects.
+
+18. What does skeletonize() do?
+It converts foreground shapes into thin skeletons while preserving their basic connectivity and structure. It is useful for shape analysis.
+
+============================================================
+PRACTICAL 10 – FEATURE EXTRACTION
+============================================================
+
+BASIC QUESTIONS
+
+1. What is feature extraction?
+Feature extraction identifies useful information from an image. Features can describe edges, corners, shapes, texture or local patterns.
+
+2. What is an image feature?
+An image feature is a measurable characteristic that helps describe an image or an object. Examples include corners, blobs, edges and gradients.
+
+3. What is corner detection?
+Corner detection identifies points where image intensity changes significantly in more than one direction. Corners can be useful for matching and tracking.
+
+4. What is the Harris corner detector?
+Harris is a corner detection method based on intensity changes in local image windows. It identifies points with strong changes in multiple directions.
+
+5. What is blob detection?
+Blob detection identifies regions that differ from their surroundings in brightness or intensity. A blob may represent a spot or a compact image region.
+
+6. What is HoG?
+HoG stands for Histogram of Oriented Gradients. It describes an image region using distributions of local gradient directions.
+
+7. What are Haar-like features?
+Haar-like features are simple rectangular intensity patterns used to describe image regions. They were widely used in traditional object detection methods.
+
+8. What is object detection?
+Object detection identifies objects in an image and determines their locations. It commonly involves both classification and localization.
+
+INTERMEDIATE QUESTIONS
+
+9. How does the Harris corner detector work?
+It examines intensity changes in a local window when the window is shifted in different directions. Strong changes in multiple directions indicate a possible corner.
+
+10. What is LoG?
+LoG stands for Laplacian of Gaussian. It first smooths an image with a Gaussian filter and then applies the Laplacian to detect blob-like structures.
+
+11. Why is Gaussian smoothing used in LoG?
+The Laplacian is sensitive to noise and small intensity variations. Gaussian smoothing reduces noise before the second derivative is calculated.
+
+12. What is HoG used for?
+HoG represents local shape and appearance using gradient orientation histograms. It has been used in object and human detection.
+
+13. What is a gradient orientation histogram?
+It is a histogram that counts or accumulates gradient strengths according to their directions. It describes the distribution of edge directions in an image region.
+
+14. What is an integral image?
+An integral image stores cumulative pixel sums. It allows the sum of pixel values inside a rectangular region to be calculated efficiently.
+
+15. How are Haar-like features calculated?
+They compare sums of pixel intensities in adjacent rectangular regions. Integral images make these calculations efficient.
+
+16. What does feature.hog() do?
+It extracts Histogram of Oriented Gradients descriptors from an image. The descriptor represents local gradient direction and strength patterns.
+
+17. What does feature.blob_log() do?
+It detects blobs using the Laplacian of Gaussian method. It returns detected blob locations and their estimated scales.
+
+18. What is the difference between corner and blob detection?
+Corner detection finds points with strong intensity changes in multiple directions. Blob detection finds region-like structures that differ from their surroundings.
+
+============================================================
+ADDITIONAL HIGH-PRIORITY CROSS-PRACTICAL VIVA QUESTIONS
+============================================================
+
+1. What is digital image processing?
+Digital image processing uses computer algorithms to analyse or modify digital images. Common tasks include enhancement, restoration, segmentation and feature extraction.
+
+2. What is the difference between an image and a signal?
+A one-dimensional signal varies along one independent variable, such as time. An image is a two-dimensional signal whose values represent pixel intensities.
+
+3. What is spatial-domain processing?
+Spatial-domain processing operates directly on image pixels. Examples include thresholding, filtering and intensity transformations.
+
+4. What is frequency-domain processing?
+Frequency-domain processing represents an image or signal in terms of frequency components. Fourier transforms are commonly used for this purpose.
+
+5. What is the difference between image enhancement and image restoration?
+Enhancement improves visual appearance or makes features easier to observe. Restoration attempts to recover an image degraded by a known or estimated process.
+
+6. What is noise reduction?
+Noise reduction attempts to remove unwanted variations from image data. Gaussian and median filters are common examples.
+
+7. What is segmentation?
+Segmentation divides an image into meaningful regions or objects. Thresholding and edge-based methods are common approaches.
+
+8. What is the difference between a grayscale and binary image?
+A grayscale image contains multiple intensity levels. A binary image contains only two values, usually representing foreground and background.
+
+9. What is the purpose of Matplotlib?
+Matplotlib is a Python library for plotting and visualizing data. In image-processing practicals, it is used to display images, signals and results.
+
+10. What is NumPy?
+NumPy is a Python library for numerical computing. It provides multidimensional arrays and mathematical operations used in signal and image processing.
+
+11. What is SciPy?
+SciPy is a scientific-computing library built around NumPy. It provides functions for operations such as convolution, filtering and signal processing.
+
+12. What is scikit-image?
+scikit-image is a Python library for image processing. It provides functions for filtering, morphology, feature extraction and image transformations.
+
+13. What is OpenCV?
+OpenCV is a computer vision library used for image and video processing. It provides functions for filtering, transformations, feature detection and matching.
+
+14. Why do we convert a colour image to grayscale?
+Grayscale conversion reduces an image to one intensity channel. Many image-processing operations can then be performed with less data and complexity.
+
+15. What is a threshold value?
+A threshold is a selected intensity value used to separate pixels into categories. In simple binary thresholding, pixels are classified according to whether they are above or below it.
+
+16. What is the difference between a linear and nonlinear operation?
+A linear operation satisfies additivity and scaling properties. A nonlinear operation does not necessarily satisfy these properties; median filtering is an example.
+
+17. Why is image normalization performed?
+Normalization scales image values into a consistent range, often between 0 and 1. This makes mathematical operations and comparisons more predictable.
+
+18. What is the purpose of plotting intermediate results?
+Intermediate plots help verify each processing step and identify errors. They also make it easier to compare the original image with processed outputs.
+
+19. Why can filters produce blurred images?
+Smoothing filters combine information from neighbouring pixels. This reduces rapid intensity changes, but can also remove fine details and edges.
+
+20. How do you choose an image-processing method?
+The method depends on the task, image characteristics and type of noise or feature. For example, median filtering is useful for impulse noise, while Canny is used for edge detection.
+
+============================================================
+QUICK REVISION – IMPORTANT TERMS
+============================================================
+
+Sampling: Converting a continuous-time signal into discrete samples.
+Upsampling: Increasing the sampling rate.
+Downsampling: Decreasing the sampling rate.
+FFT: Fast algorithm for calculating the Discrete Fourier Transform.
+Autocorrelation: Similarity of a signal with a shifted version of itself.
+Convolution: Combining an image with a kernel using weighted sums.
+Template matching: Locating a known pattern in a larger image.
+Histogram: Frequency distribution of pixel intensity values.
+Thresholding: Classifying pixels using an intensity threshold.
+Gradient: First-order measure of intensity change.
+Laplacian: Second-order derivative operator.
+Gaussian filter: Weighted smoothing filter based on a Gaussian function.
+Median filter: Nonlinear filter that uses the neighbourhood median.
+Unsharp masking: Sharpening using the difference between original and blurred images.
+Canny: Multi-stage edge detection algorithm.
+Morphology: Shape-based image processing using a structuring element.
+Erosion: Shrinks foreground regions.
+Dilation: Expands foreground regions.
+Opening: Erosion followed by dilation.
+Closing: Dilation followed by erosion.
+HoG: Histogram of Oriented Gradients.
+Harris: Corner detection method.
+LoG: Laplacian of Gaussian.
+Haar-like features: Rectangular intensity-difference features.
+
+END OF QUESTION BANK
